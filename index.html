@@ -1,0 +1,35 @@
+<div id="lockScreen">
+    <h1>❤️ January09 ❤️</h1>
+    <input type="password" id="passcode" placeholder="January 09">
+    <br><br>
+    <button onclick="unlock()">Unlock</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<div id="videoScreen" style="display:none;">
+    <video id="loveVideo" width="100%" height="100%" controls autoplay>
+        <source src="189618.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+
+<script>
+const correctPasscode = "09012026"; // Change this
+
+function unlock() {
+    const entered = document.getElementById("passcode").value;
+
+    if (entered === correctPasscode) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("videoScreen").style.display = "block";
+
+        const video = document.getElementById("loveVideo");
+        video.play();
+        if (video.requestFullscreen) {
+            video.requestFullscreen();
+        }
+    } else {
+        document.getElementById("error").innerText = "Wrong passcode ❤️";
+    }
+}
+</script>
